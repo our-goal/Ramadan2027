@@ -2086,26 +2086,31 @@ $('#bInstall').onclick = async () => {
 };
 (function(){
   const head = document.head, add = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; head.appendChild(l); };
-  // النسخة المكتفية بنفسها: أيقونات ومانيفست مولّدة داخل الصفحة (مفيش ملفات خارجية)
-  let icon512 = '', icon192 = '', fav32 = '';
-  try {
-    const mk = s => { const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+  // أيقونات التطبيق من ملفات الريبو، ولو مش موجودة تتولد داخل الصفحة
+  const abs = p => { try { return new URL(p, location.href).href; } catch(e){ return p; } };
+  const canvasIcon = s => { const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
       x.fillStyle = '#0b1d3a'; x.fillRect(0,0,s,s);
       x.fillStyle = '#c9a24b'; x.beginPath(); x.arc(s/2,s/2,s*0.371,0,7); x.fill();
       x.fillStyle = '#0b1d3a'; x.beginPath(); x.arc(s*0.664,s*0.461,s*0.293,0,7); x.fill();
       return c.toDataURL('image/png'); };
-    icon512 = mk(512); icon192 = mk(192); fav32 = mk(32);
-  } catch(e){}
-  window.RK_ICON = icon192 || icon512;
-  try {
-    if(icon512){
-      const man = { name:'رمضان كريم - '+C.name, short_name:'رمضان كريم', start_url: location.href.split('#')[0], display:'standalone', dir:'rtl', lang:'ar', background_color:'#0b1d3a', theme_color:'#0b1d3a',
-        icons:[{src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'maskable'}] };
-      add('manifest', URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
-      add('apple-touch-icon', icon512);
-      if(fav32) add('icon', fav32);
-    }
-  } catch(e){}
+  const probe = src => new Promise(res => { const im = new Image(); im.onload = () => res(abs(src)); im.onerror = () => res(''); im.src = src; });
+  const finish = (i512, i192, i180, f32, m512) => {
+    if(!i512){ try { i512 = canvasIcon(512); i192 = canvasIcon(192); f32 = canvasIcon(32); } catch(e){} }
+    if(!i192) i192 = i512;
+    window.RK_ICON = i192 || i512;
+    try {
+      if(i512){
+        const icons = [{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},
+                       m512 ? {src:m512,sizes:'512x512',type:'image/png',purpose:'maskable'} : {src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}];
+        const man = { name:'رمضان كريم - '+C.name, short_name:'رمضان كريم', start_url: location.href.split('#')[0], display:'standalone', dir:'rtl', lang:'ar', background_color:'#0b1d3a', theme_color:'#0b1d3a', icons:icons };
+        add('manifest', URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
+        add('apple-touch-icon', i180 || i512);
+        if(f32) add('icon', f32);
+      }
+    } catch(e){}
+  };
+  Promise.all([probe('app-icon-512.png'), probe('app-icon-192.png'), probe('app-icon-180.png'), probe('app-favicon-32.png'), probe('app-maskable-512.png')])
+    .then(a => finish(a[0],a[1],a[2],a[3],a[4])).catch(() => finish('','','','',''));
   if('serviceWorker' in navigator && location.protocol !== 'file:'){ const had = !!navigator.serviceWorker.controller; let rl = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if(had && !rl){ rl = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js').then(r => { try { r.update(); } catch(e){} }).catch(() => {}); }
