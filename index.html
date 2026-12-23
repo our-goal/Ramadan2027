@@ -634,8 +634,18 @@ body:not([data-tab]) #foot,body[data-tab=day] #foot{display:none}
   </div>
 </header>
 <nav class="nv" id="nv"><button data-t="day" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='4'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/></svg><span>اليوم</span></button><button data-t="month"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x='4' y='5' width='16' height='15' rx='2'/><path d='M4 10h16M9 3v4M15 3v4'/></svg><span>الشهر</span></button><button data-t="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='5' r='2.5'/><circle cx='18' cy='10' r='2.5'/><circle cx='16' cy='18' r='2.5'/><circle cx='8' cy='18' r='2.5'/><circle cx='6' cy='10' r='2.5'/></svg><span>المسبحة</span></button><button data-t="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'/></svg><span>القرآن</span></button><button data-t="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg><span>هدية</span></button><button data-t="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg><span>المزيد</span></button></nav>
+<style id="instcSS">
+#instCard{display:flex;align-items:center;gap:10px;margin:10px 12px 6px;padding:12px;border:1px solid var(--hc9a24b);border-radius:16px;background:linear-gradient(180deg,var(--h0e2347),var(--h0b1d3a));box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#instCard[hidden]{display:none}
+#instCard .instc-i{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(201,162,75,.16);border:1px solid rgba(201,162,75,.45)}
+#instCard .instc-i svg{width:21px;height:21px;stroke:var(--he3cf94);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#instCard .instc-t{flex:1 1 auto;min-width:0;text-align:start}
+#instCard .instc-t b{display:block;font-size:12.5px;color:var(--hf3dfa4);font-weight:800;line-height:1.35}
+#instCard .instc-t span{display:block;font-size:10.8px;color:var(--ha9b6cf);margin-top:2px}
+#instCard button{flex:0 0 auto;border:1px solid var(--hc9a24b);background:linear-gradient(180deg,var(--he3cf94),var(--hc9a24b));color:#1a1206;font-weight:800;font-size:13px;padding:9px 15px;border-radius:12px;font-family:inherit}
+</style>
 <main>
-<div class="tab" id="t-day"><section id="next"><div class="lbl" id="nlabel"></div><div class="big" id="ncount"></div></section><div class="strip" id="strip"></div><section id="lay" class="flat" hidden></section><section id="posterSec" class="flat"><h2 id="dtitle">ورقة اليوم</h2>
+<div class="tab" id="t-day"><div id="instCard" hidden><div class="instc-i"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 11l4 4 4-4"/><path d="M4 18h16"/></svg></div><div class="instc-t"><b>ثبّت التطبيق على الشاشة الرئيسية</b><span>يفتح زي أي تطبيق · ويشتغل أوفلاين</span></div><button type="button" id="instBtn">تثبيت</button></div><section id="next"><div class="lbl" id="nlabel"></div><div class="big" id="ncount"></div></section><div class="strip" id="strip"></div><section id="lay" class="flat" hidden></section><section id="posterSec" class="flat"><h2 id="dtitle">ورقة اليوم</h2>
     <div class="pwrap" id="pwrap"><div class="poster" id="poster"></div></div>
     <div class="row" style="justify-content:center;margin-top:10px"><button id="bDay"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>حفظ صورة اليوم</button></div>
     <div class="note" id="ddate" style="text-align:center"></div>
@@ -2173,6 +2183,22 @@ document.addEventListener('click', function(e){
   b.textContent = String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
   b.classList.add('on');
 });
+</script>
+<script>
+(function(){
+  var card=document.getElementById('instCard'), btn=document.getElementById('instBtn'), dp=null;
+  function sa(){ try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone || (document.referrer||'').indexOf('android-app://')===0; }catch(e){ return false; } }
+  function upd(){ if(card) card.hidden = sa(); }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp=e; upd(); });
+  window.addEventListener('appinstalled', function(){ dp=null; if(card) card.hidden=true; });
+  if(btn) btn.onclick=function(){
+    if(dp){ dp.prompt(); dp.userChoice.then(function(c){ if(c.outcome==='accepted'&&card) card.hidden=true; dp=null; }).catch(function(){}); return; }
+    var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+    var msg = ios ? 'من سفاري: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».' : 'من كروم: اضغط ⋮ فوق ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    if(typeof toast==='function') toast(msg); else alert(msg);
+  };
+  upd();
+})();
 </script>
 </body>
 </html>
