@@ -642,10 +642,12 @@ body:not([data-tab]) #foot,body[data-tab=day] #foot{display:none}
 #instCard .instc-t{flex:1 1 auto;min-width:0;text-align:start}
 #instCard .instc-t b{display:block;font-size:12.5px;color:var(--hf3dfa4);font-weight:800;line-height:1.35}
 #instCard .instc-t span{display:block;font-size:10.8px;color:var(--ha9b6cf);margin-top:2px}
+#instCard #instHint{flex:1 0 100%;order:9;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,162,75,.45);font-size:11px;line-height:1.6;color:var(--hf3dfa4)}
+#instCard{flex-wrap:wrap}
 #instCard button{flex:0 0 auto;border:1px solid var(--hc9a24b);background:linear-gradient(180deg,var(--he3cf94),var(--hc9a24b));color:#1a1206;font-weight:800;font-size:13px;padding:9px 15px;border-radius:12px;font-family:inherit}
 </style>
 <main>
-<div class="tab" id="t-day"><div id="instCard" hidden><div class="instc-i"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 11l4 4 4-4"/><path d="M4 18h16"/></svg></div><div class="instc-t"><b>ثبّت التطبيق على الشاشة الرئيسية</b><span>يفتح زي أي تطبيق · ويشتغل أوفلاين</span></div><button type="button" id="instBtn">تثبيت</button></div><section id="next"><div class="lbl" id="nlabel"></div><div class="big" id="ncount"></div></section><div class="strip" id="strip"></div><section id="lay" class="flat" hidden></section><section id="posterSec" class="flat"><h2 id="dtitle">ورقة اليوم</h2>
+<div class="tab" id="t-day"><div id="instCard"><div class="instc-i"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 11l4 4 4-4"/><path d="M4 18h16"/></svg></div><div class="instc-t"><b>ثبّت التطبيق على الشاشة الرئيسية</b><span>يفتح زي أي تطبيق · ويشتغل أوفلاين</span></div><button type="button" id="instBtn">تثبيت</button><div id="instHint" hidden></div></div><section id="next"><div class="lbl" id="nlabel"></div><div class="big" id="ncount"></div></section><div class="strip" id="strip"></div><section id="lay" class="flat" hidden></section><section id="posterSec" class="flat"><h2 id="dtitle">ورقة اليوم</h2>
     <div class="pwrap" id="pwrap"><div class="poster" id="poster"></div></div>
     <div class="row" style="justify-content:center;margin-top:10px"><button id="bDay"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>حفظ صورة اليوم</button></div>
     <div class="note" id="ddate" style="text-align:center"></div>
@@ -858,7 +860,7 @@ function renderLay(){
   L.innerHTML = h;
 }
 function applyLay(m, save){
-  if(!LAYS[m]) m = 'a'; document.documentElement.dataset.lay = m;
+  if(!LAYS[m]) m = 'p'; document.documentElement.dataset.lay = m;
   if(save){ try{ localStorage.setItem('rk_lay', m); }catch(e){} }
   document.querySelectorAll('.laysw button').forEach(b => b.classList.toggle('on', b.dataset.l===m));
   const L = document.getElementById('lay'); if(L && m === 'p'){ L.style.height = ''; }
@@ -867,7 +869,7 @@ function applyLay(m, save){
 function initLay(){
   document.querySelectorAll('.laysw').forEach(w => { w.innerHTML = Object.keys(LAYS).map(k => '<button type="button" data-l="'+k+'">'+LAYS[k]+'</button>').join(''); w.onclick = e => { const b = e.target.closest('button'); if(b) applyLay(b.dataset.l, true); }; });
   let m = null; try{ m = localStorage.getItem('rk_lay'); }catch(e){}
-  applyLay((C.lock?null:m) || (typeof C !== 'undefined' && C.layout) || 'a', false);
+  applyLay((C.lock?null:m) || (typeof C !== 'undefined' && C.layout) || 'p', false);
   const rs = renderSel; renderSel = function(){ rs(); renderLay(); };
   setInterval(renderLay, 1000); window.addEventListener('resize', renderLay);
 }
@@ -1123,7 +1125,7 @@ function initSkin(){
   hd.onclick = e => { const b = e.target.closest('button'); if(b) applyHd(b.dataset.k, true); };
   let hk = null; try { hk = localStorage.getItem('rk_hd'); } catch(e){} if(C.lock||!hk) hk = C.hdr || 'b'; applyHd(hk, false);
   try { initThemes(); } catch(e){}
-  try { applyLay(document.documentElement.dataset.lay || 'a', false); } catch(e){}
+  try { applyLay(document.documentElement.dataset.lay || 'p', false); } catch(e){}
   applySkin(k, false);
 }
 
@@ -2194,10 +2196,19 @@ document.addEventListener('click', function(e){
   if(btn) btn.onclick=function(){
     if(dp){ dp.prompt(); dp.userChoice.then(function(c){ if(c.outcome==='accepted'&&card) card.hidden=true; dp=null; }).catch(function(){}); return; }
     var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
-    var msg = ios ? 'من سفاري: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».' : 'من كروم: اضغط ⋮ فوق ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-    if(typeof toast==='function') toast(msg); else alert(msg);
+    var hint=document.getElementById('instHint');
+    var msg = ios ? 'على الآيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».'
+                  : 'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    if(hint){ hint.textContent = msg; hint.hidden = false; }
+    else if(typeof toast==='function') toast(msg);
   };
   upd();
+  /* تحديث تلقائي: أول ما نسخة جديدة من التطبيق تاخد السيطرة، الصفحة تتحدث لوحدها */
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(window.__rkRl) return; window.__rkRl = 1; location.reload();
+    });
+  }
 })();
 </script>
 </body>
