@@ -634,20 +634,8 @@ body:not([data-tab]) #foot,body[data-tab=day] #foot{display:none}
   </div>
 </header>
 <nav class="nv" id="nv"><button data-t="day" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='4'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/></svg><span>اليوم</span></button><button data-t="month"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x='4' y='5' width='16' height='15' rx='2'/><path d='M4 10h16M9 3v4M15 3v4'/></svg><span>الشهر</span></button><button data-t="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='5' r='2.5'/><circle cx='18' cy='10' r='2.5'/><circle cx='16' cy='18' r='2.5'/><circle cx='8' cy='18' r='2.5'/><circle cx='6' cy='10' r='2.5'/></svg><span>المسبحة</span></button><button data-t="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'/></svg><span>القرآن</span></button><button data-t="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg><span>هدية</span></button><button data-t="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg><span>المزيد</span></button></nav>
-<style id="instcSS">
-#instCard{display:flex;align-items:center;gap:10px;margin:10px 12px 6px;padding:12px;border:1px solid var(--hc9a24b);border-radius:16px;background:linear-gradient(180deg,var(--h0e2347),var(--h0b1d3a));box-shadow:0 6px 18px rgba(0,0,0,.25)}
-#instCard[hidden]{display:none}
-#instCard .instc-i{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(201,162,75,.16);border:1px solid rgba(201,162,75,.45)}
-#instCard .instc-i svg{width:21px;height:21px;stroke:var(--he3cf94);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#instCard .instc-t{flex:1 1 auto;min-width:0;text-align:start}
-#instCard .instc-t b{display:block;font-size:12.5px;color:var(--hf3dfa4);font-weight:800;line-height:1.35}
-#instCard .instc-t span{display:block;font-size:10.8px;color:var(--ha9b6cf);margin-top:2px}
-#instCard #instHint{flex:1 0 100%;order:9;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,162,75,.45);font-size:11px;line-height:1.6;color:var(--hf3dfa4)}
-#instCard{flex-wrap:wrap}
-#instCard button{flex:0 0 auto;border:1px solid var(--hc9a24b);background:linear-gradient(180deg,var(--he3cf94),var(--hc9a24b));color:#1a1206;font-weight:800;font-size:13px;padding:9px 15px;border-radius:12px;font-family:inherit}
-</style>
 <main>
-<div class="tab" id="t-day"><div id="instCard"><div class="instc-i"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 11l4 4 4-4"/><path d="M4 18h16"/></svg></div><div class="instc-t"><b>ثبّت التطبيق على الشاشة الرئيسية</b><span>يفتح زي أي تطبيق · ويشتغل أوفلاين</span></div><button type="button" id="instBtn">تثبيت</button><div id="instHint" hidden></div></div><section id="next"><div class="lbl" id="nlabel"></div><div class="big" id="ncount"></div></section><div class="strip" id="strip"></div><section id="lay" class="flat" hidden></section><section id="posterSec" class="flat"><h2 id="dtitle">ورقة اليوم</h2>
+<div class="tab" id="t-day"><section id="next"><div class="lbl" id="nlabel"></div><div class="big" id="ncount"></div></section><div class="strip" id="strip"></div><section id="lay" class="flat" hidden></section><section id="posterSec" class="flat"><h2 id="dtitle">ورقة اليوم</h2>
     <div class="pwrap" id="pwrap"><div class="poster" id="poster"></div></div>
     <div class="row" style="justify-content:center;margin-top:10px"><button id="bDay"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>حفظ صورة اليوم</button></div>
     <div class="note" id="ddate" style="text-align:center"></div>
@@ -703,6 +691,50 @@ body:not([data-tab]) #foot,body[data-tab=day] #foot{display:none}
 <div id="toast"></div><footer id="foot"></footer>
 
 <script>
+/* ====== عزل بيانات كل عميل عن التاني (2.10.29) ======
+   كل مفتاح تخزين بقى جوه مساحة العميل: rk.<slug>.<key>
+   مفاتيح مشتركة عن قصد: rk_c (آخر عميل اتفتح، عشان التطبيق المثبّت يعرف يفتح على مين)
+   و rk_juz_* (نصوص القرآن، نفس المحتوى لكل العملاء) و rk_sp_* (صفحة الترحيب، أصلاً لكل عميل). */
+var RK_SLUG = '';
+function rkSlug(){
+  if(RK_SLUG) return RK_SLUG;
+  var s = '';
+  try {
+    s = new URLSearchParams(location.search).get('c') || (location.hash.match(/^#\/?([\w-]+)/) || [])[1] || '';
+    if(!s) s = localStorage.getItem('rk_c') || '';
+  } catch(e){}
+  s = String(s).trim().toLowerCase();
+  RK_SLUG = s || 'gen';
+  return RK_SLUG;
+}
+function rkKey(k){
+  k = String(k);
+  if(k === 'rk_c' || k.indexOf('rk_juz_') === 0 || k.indexOf('rk_sp_') === 0) return k;
+  if(k.indexOf('rk_') === 0) return 'rk.' + rkSlug() + '.' + k.slice(3);
+  return 'rk.' + rkSlug() + '.' + k;
+}
+function lsGet(k){ try { return localStorage.getItem(rkKey(k)); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(rkKey(k), v); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(rkKey(k)); } catch(e){} }
+
+/* ترحيل الإعدادات القديمة (كانت مفاتيح عامة) مرة واحدة لصاحبها:
+   rk_c بيقول آخر عميل اتفتح، فالإعدادات دي بتتنقل له هو، وبعدها المفاتيح القديمة بتتشال
+   عشان ما تتورّثش لعميل تاني. */
+(function rkMigrateOld(){
+  try {
+    var owner = String(localStorage.getItem('rk_c') || '').trim().toLowerCase() || rkSlug();
+    if(!owner) return;
+    var OLD = ['rk_th','rk_look','rk_sty','rk_lay','rk_loc','rk_skin','rk_hd','rk_surah','rk_gname','rk_gphone','rk_gimg','rk_gmode','rk_trk','rk_rem','rk_tsb'];
+    for(var i = 0; i < OLD.length; i++){
+      var k = OLD[i], v = localStorage.getItem(k);
+      if(v === null) continue;
+      var nk = 'rk.' + owner + '.' + k.slice(3);
+      try { if(localStorage.getItem(nk) === null) localStorage.setItem(nk, v); } catch(e){}
+      localStorage.removeItem(k);
+    }
+  } catch(e){}
+})();
+
 /* ====== إعدادات سهلة التعديل ====== */
 const RAMADAN_START = '2027-02-08';   // أول يوم رمضان ١٤٤٨ (متوقع، يُعدَّل بعد استطلاع الهلال)
 const HIJRI_YEAR = 1448;
@@ -769,7 +801,7 @@ function TM(v){ const m = THEMES[CUR_TH]; if(!m || typeof v !== 'string' || v.in
 function applyTheme(t, save){
   if(!THEMES[t] && t!=='navy') t = 'navy';
   CUR_TH = t; document.documentElement.dataset.th = t; document.documentElement.dataset.theme = (t === 'parchment' || t === 'mist') ? 'light' : 'dark';
-  if(save){ try{ localStorage.setItem('rk_th', t); }catch(e){} }
+  if(save){ try{ lsSet('rk_th', t); }catch(e){} }
   const mt = document.querySelector('meta[name=theme-color]'); if(mt) mt.content = TM('#0b1d3a');
   document.querySelectorAll('.thsw button').forEach(b => b.classList.toggle('on', b.dataset.th===t));
   try{ renderPoster(); renderStrip(); renderDays(); renderSel(); }catch(e){}
@@ -787,12 +819,12 @@ function applyLook(k, save){
   const L = LOOKS[k]; if(!L) return;
   const sv = (save !== false);
   applyTheme(L.th, sv); applyStyle(L.st, sv); applySkin(L.sk, sv); applyHd(L.hd, sv);
-  if(sv){ try { localStorage.setItem('rk_look', k); } catch(e){} }
+  if(sv){ try { lsSet('rk_look', k); } catch(e){} }
   document.querySelectorAll('.lksw button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
 }
 function initThemes(){
   document.querySelectorAll('.thsw').forEach(w => { w.innerHTML = Object.keys(TH_NAMES).map(k => '<button type="button" data-th="'+k+'" aria-label="'+TH_NAMES[k]+'"><i style="background:'+TH_SW[k]+'"></i><span>'+TH_NAMES[k]+'</span></button>').join(''); w.onclick = e => { const b = e.target.closest('button'); if(b) applyLook(b.dataset.th, true); }; });
-  let t = null; try{ t = localStorage.getItem('rk_th'); }catch(e){}
+  let t = null; try{ t = lsGet('rk_th'); }catch(e){}
   if(!t || (!THEMES[t] && t!=='navy')) t = (typeof C !== 'undefined' && C.theme) || 'navy';
   applyTheme(t,false);
 }
@@ -801,12 +833,12 @@ function initThemes(){
 const STY_NAMES = {a:'ورقي بسيط', b:'زجاج ٢٠٢٧', c:'إسلامي معاصر'};
 function applyStyle(t, save){
   if(!STY_NAMES[t]) t = 'c'; document.documentElement.dataset.sty = t;
-  if(save){ try{ localStorage.setItem('rk_sty', t); }catch(e){} }
+  if(save){ try{ lsSet('rk_sty', t); }catch(e){} }
   document.querySelectorAll('.stsw button').forEach(b => b.classList.toggle('on', b.dataset.s===t));
 }
 function initStyles(){
   document.querySelectorAll('.stsw').forEach(w => { w.innerHTML = Object.keys(STY_NAMES).map(k => '<button type="button" data-s="'+k+'">'+STY_NAMES[k]+'</button>').join(''); w.onclick = e => { const b = e.target.closest('button'); if(b) applyStyle(b.dataset.s, true); }; });
-  let t = null; try{ t = localStorage.getItem('rk_sty'); }catch(e){}
+  let t = null; try{ t = lsGet('rk_sty'); }catch(e){}
   applyStyle(t || (typeof C !== 'undefined' && C.style) || 'c', false);
 }
 
@@ -860,16 +892,16 @@ function renderLay(){
   L.innerHTML = h;
 }
 function applyLay(m, save){
-  if(!LAYS[m]) m = 'p'; document.documentElement.dataset.lay = m;
-  if(save){ try{ localStorage.setItem('rk_lay', m); }catch(e){} }
+  if(!LAYS[m]) m = 'a'; document.documentElement.dataset.lay = m;
+  if(save){ try{ lsSet('rk_lay', m); }catch(e){} }
   document.querySelectorAll('.laysw button').forEach(b => b.classList.toggle('on', b.dataset.l===m));
   const L = document.getElementById('lay'); if(L && m === 'p'){ L.style.height = ''; }
   renderLay(); try{ fitPoster(); }catch(e){}
 }
 function initLay(){
   document.querySelectorAll('.laysw').forEach(w => { w.innerHTML = Object.keys(LAYS).map(k => '<button type="button" data-l="'+k+'">'+LAYS[k]+'</button>').join(''); w.onclick = e => { const b = e.target.closest('button'); if(b) applyLay(b.dataset.l, true); }; });
-  let m = null; try{ m = localStorage.getItem('rk_lay'); }catch(e){}
-  applyLay((C.lock?null:m) || (typeof C !== 'undefined' && C.layout) || 'p', false);
+  let m = null; try{ m = lsGet('rk_lay'); }catch(e){}
+  applyLay((C.lock?null:m) || (typeof C !== 'undefined' && C.layout) || 'a', false);
   const rs = renderSel; renderSel = function(){ rs(); renderLay(); };
   setInterval(renderLay, 1000); window.addEventListener('resize', renderLay);
 }
@@ -1000,8 +1032,8 @@ async function shareWa(){
   const im = new Image(); im.onload = () => go2(im); im.onerror = () => go2(null); im.src = C.logo;
 }
 const TRK_KEY = 'rk_trk';
-function trkLoad(){ try { return JSON.parse(localStorage.getItem(TRK_KEY)||'{}') || {}; } catch(e){ return {}; } }
-function trkSave(o){ try { localStorage.setItem(TRK_KEY, JSON.stringify(o)); } catch(e){} }
+function trkLoad(){ try { return JSON.parse(lsGet(TRK_KEY)||'{}') || {}; } catch(e){ return {}; } }
+function trkSave(o){ try { lsSet(TRK_KEY, JSON.stringify(o)); } catch(e){} }
 const TRK_ITEMS = [['f','صمت'],['p0','الفجر'],['p1','الظهر'],['p2','العصر'],['p3','المغرب'],['p4','العشاء'],['q','ورد القرآن'],['a','الأذكار'],['s','صدقة']];
 const CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5.4"/><path class="tick" d="M7.7 12.3l3.1 3.1 5.8-6.2"/></svg>';
 function trkCount(d){ return d ? TRK_ITEMS.filter(i => d[i[0]]).length : 0; }
@@ -1031,10 +1063,10 @@ function initFeatures(){
   seg.onclick = e => { const b = e.target.closest('button'); if(!b) return; seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); [p0,p1,p2].forEach((p,i) => p.hidden = String(i) !== b.dataset.p); };
   const sc = document.getElementById('citySel'); sc.innerHTML = (function(){ const SA = ['الرياض','جدة','مكة المكرمة','المدينة المنورة','الدمام','الخبر','الطائف','أبها','تبوك','بريدة'], GU = ['الكويت','الدوحة','دبي','أبوظبي','المنامة','مسقط'], pin = C.pin || [], op = k => `<option value="${k}"${(CITY_NAME===k)?' selected':''}>${k}</option>`, all = Object.keys(CITIES), rest = k => pin.indexOf(k) < 0, grp = (t, a) => a.length ? `<optgroup label="${t}">` + a.map(op).join('') + '</optgroup>' : '', eg = all.filter(k => SA.indexOf(k) < 0 && GU.indexOf(k) < 0); return grp('مدن العميل', pin.filter(k => CITIES[k])) + (pin.length ? grp('السعودية', SA.filter(rest)) + grp('الخليج', GU.filter(rest)) + grp('مصر', eg.filter(rest)) : grp('مصر', eg) + grp('السعودية', SA) + grp('الخليج', GU)); })() + (CITY_NAME==='موقعي'?'<option selected>موقعي (GPS)</option>':'');
   document.getElementById('cityNote').textContent = `المواعيد محسوبة لـ ${CITY_NAME} (${geo[0].toFixed(2)}، ${geo[1].toFixed(2)}). لم تتم مقارنتها بإمساكية رسمية.`;
-  sc.onchange = () => { if(!CITIES[sc.value]) return; try { localStorage.setItem('rk_loc', JSON.stringify({n:sc.value})); } catch(e){} location.reload(); };
+  sc.onchange = () => { if(!CITIES[sc.value]) return; try { lsSet('rk_loc', JSON.stringify({n:sc.value})); } catch(e){} location.reload(); };
   document.getElementById('bGps').onclick = () => { if(!navigator.geolocation){ toast('الموقع غير متاح في المتصفح ده'); return; }
     toast('جارٍ تحديد موقعك...');
-    navigator.geolocation.getCurrentPosition(p => { try { localStorage.setItem('rk_loc', JSON.stringify({g:1, lat:+p.coords.latitude.toFixed(4), lng:+p.coords.longitude.toFixed(4)})); } catch(e){} location.reload(); },
+    navigator.geolocation.getCurrentPosition(p => { try { lsSet('rk_loc', JSON.stringify({g:1, lat:+p.coords.latitude.toFixed(4), lng:+p.coords.longitude.toFixed(4)})); } catch(e){} location.reload(); },
       () => toast('ما قدرناش نحدد موقعك. اسمح بالموقع أو اختار مدينة من القايمة.'), {timeout:12000, maximumAge:600000}); };
   document.getElementById('trkBox').onclick = e => { const b = e.target.closest('button[data-k]'); if(!b) return; const o = trkLoad(), n = DAYS[sel].n; o[n] = o[n] || {}; o[n][b.dataset.k] = o[n][b.dataset.k] ? 0 : 1; trkSave(o); renderTrk(); };
   document.getElementById('trkBox').addEventListener('click', e => { const b = e.target.closest('button[data-ti]'); if(!b) return; sel = +b.dataset.ti; renderSel(); });
@@ -1046,8 +1078,8 @@ function initFeatures(){
 
 
 const REM_KEY='rk_rem';
-function remLoad(){ try { return Object.assign({on:false,lead:15,last:{}}, JSON.parse(localStorage.getItem(REM_KEY)||'{}')); } catch(e){ return {on:false,lead:15,last:{}}; } }
-function remSave(o){ try { localStorage.setItem(REM_KEY, JSON.stringify(o)); } catch(e){} }
+function remLoad(){ try { return Object.assign({on:false,lead:15,last:{}}, JSON.parse(lsGet(REM_KEY)||'{}')); } catch(e){ return {on:false,lead:15,last:{}}; } }
+function remSave(o){ try { lsSet(REM_KEY, JSON.stringify(o)); } catch(e){} }
 async function remNotify(title, body){
   try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg && reg.showNotification){ await reg.showNotification(title, {body, icon:'app-icon-192.png', lang:'ar', dir:'rtl'}); return; } } catch(e){}
   try { new Notification(title, {body, icon:'app-icon-192.png', lang:'ar', dir:'rtl'}); } catch(e){}
@@ -1087,15 +1119,15 @@ function initTk(){} // اتشال مفتاح خشبية/رقمية
 
 const SKINS = {classic:'كلاسيك', light:'فاتح', modern:'عصري', deep:'كحلي كامل'};
 function applySkin(k,save){ if(!SKINS[k]) k = 'classic'; document.documentElement.dataset.skin = k;
-  if(save){ try { localStorage.setItem('rk_skin', k); } catch(e){} }
+  if(save){ try { lsSet('rk_skin', k); } catch(e){} }
   document.querySelectorAll('.sksw button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   const mt = document.querySelector('meta[name=theme-color]'); if(mt) mt.content = k==='light' ? '#faf6e8' : k==='modern' ? '#120f1f' : '#0b1d3a';
   setTimeout(() => { window.fitTasbih && window.fitTasbih(); try{ window.fitPoster && window.fitPoster(); }catch(e){} }, 40); }
 const HDS = {b:'محراب', p:'بسيط'};
-function applyHd(k,save){ if(!HDS[k]) k = 'b'; window.__hd = k; if(save){ try { localStorage.setItem('rk_hd', k); } catch(e){} } document.querySelectorAll('.hdsw button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
+function applyHd(k,save){ if(!HDS[k]) k = 'b'; window.__hd = k; if(save){ try { lsSet('rk_hd', k); } catch(e){} } document.querySelectorAll('.hdsw button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
 function initAbout(){
   const p1 = document.getElementById('t-more').children[2]; if(!p1) return; const sc = document.createElement('section');
-  sc.innerHTML = '<h2>عن التطبيق</h2><div class="inf"><b>رقم النسخة</b><span>' + ar(APP_VER) + '</span></div><div class="cityrow"><button type="button" id="bUpd">تحقق من التحديث</button><button type="button" id="bClr">مسح الكاش وإعادة التحميل</button></div><div class="note" id="updN">لو شكلك شايف نسخة قديمة: ارفع index.html و sw.js على جيت هاب، اقفل التطبيق وافتحه تاني، ولو لسه اضغط «مسح الكاش».</div>';
+  sc.innerHTML = '<h2>عن التطبيق</h2><div class="inf"><b>رقم النسخة</b><span>' + ar(APP_VER) + ' · بناء ' + ar(APP_BUILD) + '</span></div><div class="cityrow"><button type="button" id="bUpd">تحقق من التحديث</button><button type="button" id="bClr">مسح الكاش وإعادة التحميل</button></div><div class="note" id="updN">لو شكلك شايف نسخة قديمة: ارفع index.html و sw.js على جيت هاب، اقفل التطبيق وافتحه تاني، ولو لسه اضغط «مسح الكاش».</div>';
   p1.appendChild(sc);
   document.getElementById('bUpd').onclick = async () => { const n = document.getElementById('updN'); n.textContent = 'جارٍ التحقق...';
     try { const r = await fetch('index.html?v=' + Date.now(), {cache:'no-store'}); const t = await r.text(); const m = t.match(/const APP_VER = '([^']+)'/);
@@ -1104,7 +1136,7 @@ function initAbout(){
   document.getElementById('bClr').onclick = async () => { try { const rs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : []; for(const g of rs) await g.unregister(); const ks = window.caches ? await caches.keys() : []; for(const k of ks) await caches.delete(k); } catch(e){} location.reload(); };
 }
 function initSkin(){
-  let k = null; try { k = localStorage.getItem('rk_skin'); } catch(e){} if(C.lock||!k) k = C.skin || 'classic'; if(C.lock) document.documentElement.classList.add('lk');
+  let k = null; try { k = lsGet('rk_skin'); } catch(e){} if(C.lock||!k) k = C.skin || 'classic'; if(C.lock) document.documentElement.classList.add('lk');
   const p1 = document.getElementById('t-more');
   let sc = p1.querySelector('section');
   if(!sc){ sc = document.createElement('section'); p1.insertBefore(sc, p1.firstChild); }
@@ -1123,9 +1155,9 @@ function initSkin(){
   try { const bi = document.getElementById('bInstall'); if(bi){ bi.style.display=''; sc.appendChild(row('تثبيت التطبيق', bi)); } } catch(e){}
   
   hd.onclick = e => { const b = e.target.closest('button'); if(b) applyHd(b.dataset.k, true); };
-  let hk = null; try { hk = localStorage.getItem('rk_hd'); } catch(e){} if(C.lock||!hk) hk = C.hdr || 'b'; applyHd(hk, false);
+  let hk = null; try { hk = lsGet('rk_hd'); } catch(e){} if(C.lock||!hk) hk = C.hdr || 'b'; applyHd(hk, false);
   try { initThemes(); } catch(e){}
-  try { applyLay(document.documentElement.dataset.lay || 'p', false); } catch(e){}
+  try { applyLay(document.documentElement.dataset.lay || 'a', false); } catch(e){}
   applySkin(k, false);
 }
 
@@ -1330,7 +1362,7 @@ function showSplash(force){
   if(document.getElementById('splash')) return;
   const mode = C.splash || 'always';
   if(!force){
-    try { if(mode === 'off') return; if(mode === 'always'){ if(sessionStorage.getItem('rk_sp')) return; } else if(localStorage.getItem('rk_sp_'+C.slug)) return; } catch(e){}
+    try { if(mode === 'off') return; if(mode === 'always'){ if(sessionStorage.getItem('rk.sp.'+rkSlug())) return; } else if(lsGet('rk_sp_'+C.slug)) return; } catch(e){}
   }
   const wa = C.whatsapp || C.wa, fb = C.facebook || C.fb, ig = C.instagram || C.ig, tt = C.tiktok, mp = C.map, ph = C.phone;
   const links = [];
@@ -1347,7 +1379,7 @@ function showSplash(force){
   d.querySelector('h1').textContent = C.name; if(tag) d.querySelector('.sp-tag').textContent = tag; if(C.promo) d.querySelector('.sp-promo').textContent = C.promo;
   const L = d.querySelector('#spLogo'); setMark(L);
   if(C.logo){ const im = new Image(); im.onload = () => { L.textContent = ''; L.appendChild(im); }; im.alt = ''; im.src = C.logo; }
-  d.querySelector('.sp-go').onclick = () => { rkSplashPlay(); try { if(mode === 'always') sessionStorage.setItem('rk_sp','1'); else localStorage.setItem('rk_sp_'+C.slug,'1'); } catch(e){} d.classList.add('out'); document.body.classList.remove('sp-open'); setTimeout(() => d.remove(), 400); };
+  d.querySelector('.sp-go').onclick = () => { rkSplashPlay(); try { if(mode === 'always') sessionStorage.setItem('rk.sp.'+rkSlug(),'1'); else lsSet('rk_sp_'+C.slug,'1'); } catch(e){} d.classList.add('out'); document.body.classList.remove('sp-open'); setTimeout(() => d.remove(), 400); };
   document.body.appendChild(d); document.body.classList.add('sp-open');
   rkSplashFit(); try { document.fonts.ready.then(rkSplashFit); } catch(e){} setTimeout(rkSplashFit, 300); setTimeout(rkSplashFit, 1000);
 }
@@ -1558,15 +1590,15 @@ function fmtP(min){ const h = Math.floor(min/60)%24; return fmtCore(min)+' '+(h>
 /* ====== بيانات العميل ====== */
 function pickClient(){
   let u = new URLSearchParams(location.search).get('c') || (location.hash.match(/^#\/?([\w-]+)/)||[])[1];
-  if(!u){ try { if(matchMedia('(display-mode: standalone)').matches || navigator.standalone) u = localStorage.getItem('rk_c'); } catch(e){} }
+  if(!u){ try { if(matchMedia('(display-mode: standalone)').matches || navigator.standalone) u = lsGet('rk_c'); } catch(e){} }
   if(!u) return GEN;
   return CLIENTS.find(c => c.slug === String(u).trim().toLowerCase()) || GEN;
 }
 const C = pickClient();
 try { if(C.tbig) document.documentElement.classList.add('tbig'); } catch(e){}
-try { if(C.slug) localStorage.setItem('rk_c', C.slug); } catch(e){}
+try { if(C.slug) lsSet('rk_c', C.slug); } catch(e){}
 let CITY_NAME = (C.city && (CITIES[C.city] || (C.lat && C.lng))) ? C.city : 'طنطا', geo0 = (C.lat && C.lng) ? [C.lat, C.lng] : (CITIES[C.city] || CITIES['طنطا']);
-try { const sv = JSON.parse(localStorage.getItem('rk_loc')||'null'); if(sv){ if(sv.g && isFinite(sv.lat) && isFinite(sv.lng)){ geo0 = [sv.lat, sv.lng]; CITY_NAME = 'موقعي'; } else if(sv.n && CITIES[sv.n]){ geo0 = CITIES[sv.n]; CITY_NAME = sv.n; } } } catch(e){}
+try { const sv = JSON.parse(lsGet('rk_loc')||'null'); if(sv){ if(sv.g && isFinite(sv.lat) && isFinite(sv.lng)){ geo0 = [sv.lat, sv.lng]; CITY_NAME = 'موقعي'; } else if(sv.n && CITIES[sv.n]){ geo0 = CITIES[sv.n]; CITY_NAME = sv.n; } } } catch(e){}
 const geo = geo0;
 
 /* ====== بناء الأيام ====== */
@@ -1739,7 +1771,7 @@ $('#bQm').onclick = () => { qf = Math.max(16, qf-2); $('#quran').style.setProper
 $('#bQp').onclick = () => { qf = Math.min(48, qf+2); document.documentElement.style.setProperty('--qf', qf+'px'); };
 $('#bQ').onclick = async () => {
   const j = sel+1, box = $('#quran'), key = 'rk_juz_'+j;
-  let html = null; try { html = localStorage.getItem(key); } catch(e){}
+  let html = null; try { html = lsGet(key); } catch(e){}
   if(!html){
     box.textContent = 'جارٍ التحميل...';
     try {
@@ -1750,7 +1782,7 @@ $('#bQ').onclick = async () => {
         let tx = a.text; if(a.numberInSurah === 1 && a.surah.number !== 1 && a.surah.number !== 9) tx = tx.replace(/^بِسْمِ[^ ]* [^ ]* [^ ]* [^ ]* ?/, '');
         html += `${tx} <span class="an">﴿${ar(a.numberInSurah)}﴾</span> `;
       });
-      try { localStorage.setItem(key, html); } catch(e){}
+      try { lsSet(key, html); } catch(e){}
     } catch(e){ box.textContent = 'تعذّر تحميل الجزء. تأكد من الإنترنت وحاول مرة أخرى.'; return; }
   }
   box.innerHTML = html;
@@ -1760,9 +1792,10 @@ $('#bQ').onclick = async () => {
 $('#greet').innerHTML = `رمضان كريم وكل عام وأنتم بخير<br>تقبّل الله منا ومنكم صالح الأعمال<small>${C.name}</small><div class="soc" id="soc"></div>`;
 [['wa','واتساب',v=>/^https?:/.test(v)?v:'https://wa.me/'+v.replace(/\D/g,'')],['fb','فيسبوك',v=>v],['ig','إنستجرام',v=>v],['tiktok','تيك توك',v=>v],['map','الموقع على الخريطة',v=>v]]
  .forEach(([k,l,f]) => { if(C[k]) { const a = document.createElement('a'); a.href = f(C[k]); a.target = '_blank'; a.rel = 'noopener'; a.textContent = l; $('#soc').appendChild(a); } });
-const APP_VER = '2.10.28';
+const APP_VER = '2.10.29';
+const APP_BUILD = 1;
 $('#title').onclick = () => { showTab('more'); const b = document.querySelector('.moresg button[data-p="1"]'); if(b) b.click(); const c = document.getElementById('citySel'); if(c){ c.scrollIntoView({block:'center'}); try{ c.focus(); }catch(e){} } };
-$('#foot').textContent = `رمضان كريم ${ar(HIJRI_YEAR)}هـ - ${C.name} · نسخة ${ar(APP_VER)}`;
+$('#foot').textContent = `رمضان كريم ${ar(HIJRI_YEAR)}هـ - ${C.name} · نسخة ${ar(APP_VER)} · بناء ${ar(APP_BUILD)}`;
 
 /* دارك مود */
 
@@ -1848,9 +1881,9 @@ const __TSB = (function(){
   const DK = ['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','لا حول ولا قوة إلا بالله'];
   const dayKey = () => { const n = new Date(); return n.getFullYear()+'-'+n.getMonth()+'-'+n.getDate(); };
   let st = {d:0, goal:33, mute:false, cnt:[0,0,0,0,0,0], laps:[0,0,0,0,0,0], day:dayKey(), tot:0};
-  try { const o = JSON.parse(localStorage.getItem('rk_tsb')||'null'); if(o && o.cnt) st = Object.assign(st,o); } catch(e){}
+  try { const o = JSON.parse(lsGet('rk_tsb')||'null'); if(o && o.cnt) st = Object.assign(st,o); } catch(e){}
   if(st.day !== dayKey()){ st.day = dayKey(); st.tot = 0; }
-  const save = () => { try { localStorage.setItem('rk_tsb', JSON.stringify(st)); } catch(e){} };
+  const save = () => { try { lsSet('rk_tsb', JSON.stringify(st)); } catch(e){} };
   const SPK = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>', MUT = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>', FS = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   const NS = 'http://www.w3.org/2000/svg', box = $('#tbeads');
   const N = 33, CX = 160, CY = 172, R = 116, BR = 7.4;
@@ -2033,15 +2066,15 @@ $('#bCal').onclick = async () => {
 
 (function(){
   let tm = 0, busy = false, gImg = null;
-  const gMode = () => { try { return localStorage.getItem('rk_gmode') === 'i' && localStorage.getItem('rk_gimg') ? 'i' : 't'; } catch(e){ return 't'; } };
+  const gMode = () => { try { return lsGet('rk_gmode') === 'i' && lsGet('rk_gimg') ? 'i' : 't'; } catch(e){ return 't'; } };
   function gMark(){ const m = gMode(); document.querySelectorAll('.gmsw button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); }
-  async function gMedalImg(){ if(gMode() !== 'i') return null; if(gImg) return gImg; let u = null; try { u = localStorage.getItem('rk_gimg'); } catch(e){} if(!u) return null;
+  async function gMedalImg(){ if(gMode() !== 'i') return null; if(gImg) return gImg; let u = null; try { u = lsGet('rk_gimg'); } catch(e){} if(!u) return null;
     return await new Promise(r => { const im = new Image(); im.onload = () => { gImg = im; r(im); }; im.onerror = () => r(null); im.src = u; }); }
   function gPick(f){ const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), sc = Math.max(S/im.width, S/im.height);
-      g.drawImage(im, (S-im.width*sc)/2, (S-im.height*sc)/2, im.width*sc, im.height*sc); let u = c.toDataURL('image/jpeg', .85); try { localStorage.setItem('rk_gimg', u); localStorage.setItem('rk_gmode', 'i'); } catch(e){ toast('مقدرناش نحفظ الصورة على الجهاز'); }
+      g.drawImage(im, (S-im.width*sc)/2, (S-im.height*sc)/2, im.width*sc, im.height*sc); let u = c.toDataURL('image/jpeg', .85); try { lsSet('rk_gimg', u); lsSet('rk_gmode', 'i'); } catch(e){ toast('مقدرناش نحفظ الصورة على الجهاز'); }
       gImg = null; gMark(); preview(); }; im.onerror = () => toast('الصورة دي مش مدعومة'); im.src = rd.result; }; rd.readAsDataURL(f); }
   document.addEventListener('click', e => { const b = e.target.closest('.gmsw button'); if(!b) return;
-    if(b.dataset.m === 't'){ try { localStorage.setItem('rk_gmode', 't'); } catch(e2){} gMark(); preview(); } else { document.getElementById('giftFile').click(); } });
+    if(b.dataset.m === 't'){ try { lsSet('rk_gmode', 't'); } catch(e2){} gMark(); preview(); } else { document.getElementById('giftFile').click(); } });
   document.addEventListener('change', e => { if(e.target.id === 'giftFile' && e.target.files && e.target.files[0]){ gPick(e.target.files[0]); e.target.value = ''; } });
   setTimeout(gMark, 0);
   async function loadLogo(){ if(!C.logo) return null; return await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = C.logo; }); }
@@ -2050,12 +2083,12 @@ $('#bCal').onclick = async () => {
     const mi = await gMedalImg(); const phn = (document.getElementById('giftPhone').value || '').replace(/[^\d+ ]/g,'').trim().slice(0,16); return drawCal(await loadLogo(), {name: nm, phone: phn, medal: mi ? {img: mi} : {t: 1}}); }
   async function preview(){ if(busy) return; busy = true; try { const cv = await build(); document.getElementById('giftImg').src = cv.toDataURL('image/jpeg', .8); } catch(e){} busy = false; }
   window.giftPreview = preview;
-  document.addEventListener('input', e => { if(e.target.id !== 'giftName' && e.target.id !== 'giftPhone') return; try { localStorage.setItem(e.target.id === 'giftPhone' ? 'rk_gphone' : 'rk_gname', e.target.value); } catch(e2){} clearTimeout(tm); tm = setTimeout(preview, 450); });
+  document.addEventListener('input', e => { if(e.target.id !== 'giftName' && e.target.id !== 'giftPhone') return; try { lsSet(e.target.id === 'giftPhone' ? 'rk_gphone' : 'rk_gname', e.target.value); } catch(e2){} clearTimeout(tm); tm = setTimeout(preview, 450); });
   document.addEventListener('click', async e => { if(!e.target.closest('#bGift')) return;
     const nm = (document.getElementById('giftName').value || '').trim().slice(0,28), nt = document.getElementById('giftNote');
     if(!nm){ nt.textContent = 'اكتب اسمك الأول.'; document.getElementById('giftName').focus(); return; } nt.textContent = '';
     const cv = await build(); shareCv(cv, 'ramadan-' + nm.replace(/[^\w\u0600-\u06FF]+/g,'-') + '.png'); });
-  document.addEventListener('click', e => { if(e.target.closest('#nv button[data-t=gift]')){ try { const v = localStorage.getItem('rk_gname'); const i = document.getElementById('giftName'); if(v && !i.value) i.value = v; const v2 = localStorage.getItem('rk_gphone'), i2 = document.getElementById('giftPhone'); if(v2 && !i2.value) i2.value = v2; } catch(e2){} setTimeout(preview, 60); } });
+  document.addEventListener('click', e => { if(e.target.closest('#nv button[data-t=gift]')){ try { const v = lsGet('rk_gname'); const i = document.getElementById('giftName'); if(v && !i.value) i.value = v; const v2 = lsGet('rk_gphone'), i2 = document.getElementById('giftPhone'); if(v2 && !i2.value) i2.value = v2; } catch(e2){} setTimeout(preview, 60); } });
 })();
 
 const TABS = ['day','month','tasbih','quran','gift','more'];
@@ -2098,37 +2131,32 @@ $('#bInstall').onclick = async () => {
 };
 (function(){
   const head = document.head, add = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; head.appendChild(l); };
-  // أيقونات التطبيق من ملفات الريبو، ولو مش موجودة تتولد داخل الصفحة
-  const abs = p => { try { return new URL(p, location.href).href; } catch(e){ return p; } };
-  const canvasIcon = s => { const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+  // النسخة المكتفية بنفسها: أيقونات ومانيفست مولّدة داخل الصفحة (مفيش ملفات خارجية)
+  let icon512 = '', icon192 = '', fav32 = '';
+  try {
+    const mk = s => { const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
       x.fillStyle = '#0b1d3a'; x.fillRect(0,0,s,s);
       x.fillStyle = '#c9a24b'; x.beginPath(); x.arc(s/2,s/2,s*0.371,0,7); x.fill();
       x.fillStyle = '#0b1d3a'; x.beginPath(); x.arc(s*0.664,s*0.461,s*0.293,0,7); x.fill();
       return c.toDataURL('image/png'); };
-  const probe = src => new Promise(res => { const im = new Image(); im.onload = () => res(abs(src)); im.onerror = () => res(''); im.src = src; });
-  const finish = (i512, i192, i180, f32, m512) => {
-    if(!i512){ try { i512 = canvasIcon(512); i192 = canvasIcon(192); f32 = canvasIcon(32); } catch(e){} }
-    if(!i192) i192 = i512;
-    window.RK_ICON = i192 || i512;
-    try {
-      if(i512){
-        const icons = [{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},
-                       m512 ? {src:m512,sizes:'512x512',type:'image/png',purpose:'maskable'} : {src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}];
-        const man = { name:'رمضان كريم - '+C.name, short_name:'رمضان كريم', start_url: location.href.split('#')[0], display:'standalone', dir:'rtl', lang:'ar', background_color:'#0b1d3a', theme_color:'#0b1d3a', icons:icons };
-        add('manifest', URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
-        add('apple-touch-icon', i180 || i512);
-        if(f32) add('icon', f32);
-      }
-    } catch(e){}
-  };
-  Promise.all([probe('app-icon-512.png'), probe('app-icon-192.png'), probe('app-icon-180.png'), probe('app-favicon-32.png'), probe('app-maskable-512.png')])
-    .then(a => finish(a[0],a[1],a[2],a[3],a[4])).catch(() => finish('','','','',''));
+    icon512 = mk(512); icon192 = mk(192); fav32 = mk(32);
+  } catch(e){}
+  window.RK_ICON = icon192 || icon512;
+  try {
+    if(icon512){
+      const man = { name:'رمضان كريم - '+C.name, short_name:'رمضان كريم', start_url: location.href.split('#')[0], display:'standalone', dir:'rtl', lang:'ar', background_color:'#0b1d3a', theme_color:'#0b1d3a',
+        icons:[{src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'maskable'}] };
+      add('manifest', URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
+      add('apple-touch-icon', icon512);
+      if(fav32) add('icon', fav32);
+    }
+  } catch(e){}
   if('serviceWorker' in navigator && location.protocol !== 'file:'){ const had = !!navigator.serviceWorker.controller; let rl = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if(had && !rl){ rl = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js').then(r => { try { r.update(); } catch(e){} }).catch(() => {}); }
 })();
 
-try { const lk0 = C.look || localStorage.getItem('rk_look') || ((C.theme && C.theme !== 'navy') ? null : 'navy'); if(lk0 && LOOKS[lk0]) applyLook(lk0, false); } catch(e){}
+try { const lk0 = C.look || lsGet('rk_look') || ((C.theme && C.theme !== 'navy') ? null : 'navy'); if(lk0 && LOOKS[lk0]) applyLook(lk0, false); } catch(e){}
 
 /* ====== عرض السور المختارة ====== */
 (function(){
@@ -2158,7 +2186,7 @@ try { const lk0 = C.look || localStorage.getItem('rk_look') || ((C.theme && C.th
     if(chunks.length > 1) body += '<div class="msf-end">آخر صفحة ' + ar(chunks[chunks.length-1].page) + '</div>';
     box.innerHTML = '<div class="msf"><div class="msf-h"><b>سورة ' + (label || su.n) + '</b><i>' + ar(ay.length) + ' آية · صفحة ' + ar(chunks[0].page) + '</i></div><div class="msf-b">' + body + '</div></div>';
     pick.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === String(n)));
-    try { localStorage.setItem('rk_surah', String(n)); } catch(e){}
+    try { lsSet('rk_surah', String(n)); } catch(e){}
     box.scrollIntoView({block:'nearest'});
   }
   pick.onclick = e => {
@@ -2168,7 +2196,7 @@ try { const lk0 = C.look || localStorage.getItem('rk_look') || ((C.theme && C.th
   };
   ql.innerHTML = QISAR.map(k => '<button type="button" data-q="' + k + '">' + SURAHS[k].n + '</button>').join('');
   ql.onclick = e => { const b = e.target.closest('button'); if(b) draw(b.dataset.q, SURAHS[b.dataset.q].n); };
-  let last = null; try { last = localStorage.getItem('rk_surah'); } catch(e){}
+  let last = null; try { last = lsGet('rk_surah'); } catch(e){}
   if(last && SURAHS[last]) draw(last);
 })();
 
@@ -2185,31 +2213,6 @@ document.addEventListener('click', function(e){
   b.textContent = String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
   b.classList.add('on');
 });
-</script>
-<script>
-(function(){
-  var card=document.getElementById('instCard'), btn=document.getElementById('instBtn'), dp=null;
-  function sa(){ try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone || (document.referrer||'').indexOf('android-app://')===0; }catch(e){ return false; } }
-  function upd(){ if(card) card.hidden = sa(); }
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp=e; upd(); });
-  window.addEventListener('appinstalled', function(){ dp=null; if(card) card.hidden=true; });
-  if(btn) btn.onclick=function(){
-    if(dp){ dp.prompt(); dp.userChoice.then(function(c){ if(c.outcome==='accepted'&&card) card.hidden=true; dp=null; }).catch(function(){}); return; }
-    var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
-    var hint=document.getElementById('instHint');
-    var msg = ios ? 'على الآيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».'
-                  : 'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-    if(hint){ hint.textContent = msg; hint.hidden = false; }
-    else if(typeof toast==='function') toast(msg);
-  };
-  upd();
-  /* تحديث تلقائي: أول ما نسخة جديدة من التطبيق تاخد السيطرة، الصفحة تتحدث لوحدها */
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.addEventListener('controllerchange', function(){
-      if(window.__rkRl) return; window.__rkRl = 1; location.reload();
-    });
-  }
-})();
 </script>
 </body>
 </html>
