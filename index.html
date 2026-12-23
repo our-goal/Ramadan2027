@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1d3a">
+<link rel="icon" type="image/png" sizes="32x32" href="app-favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png">
 <title>رمضان كريم</title>
 <style>
 :root{--h050f24:#050f24;--h06112a:#06112a;--h07142b:#07142b;--h0a1d42:#0a1d42;--h0b1d3a:#0b1d3a;--h0d2550:#0d2550;--h0e2347:#0e2347;--h10294f:#10294f;--h13305c:#13305c;--h16356b:#16356b;--h24407a:#24407a;--h33445f:#33445f;--h5a6a85:#5a6a85;--h8a640f:#8a640f;--h9c6f14:#9c6f14;--ha9b6cf:#a9b6cf;--hb8861f:#b8861f;--hbcd0e8:#bcd0e8;--hbcd7ee:#bcd7ee;--hc9a24b:#c9a24b;--hd79a2b:#d79a2b;--he09632:#e09632;--he3cf94:#e3cf94;--he3d9bd:#e3d9bd;--he6c878:#e6c878;--hecc86f:#ecc86f;--heceef3:#eceef3;--hefe4c4:#efe4c4;--hf3dfa4:#f3dfa4;--hf3ead0:#f3ead0;--hf4b24c:#f4b24c;--hf6e19a:#f6e19a;--hf6efc9:#f6efc9;--hf6f1e4:#f6f1e4;--hf8f1de:#f8f1de;--hfbf3dc:#fbf3dc;--hffe9a8:#ffe9a8;--hfff0b8:#fff0b8;}
@@ -1792,8 +1794,8 @@ $('#bQ').onclick = async () => {
 $('#greet').innerHTML = `رمضان كريم وكل عام وأنتم بخير<br>تقبّل الله منا ومنكم صالح الأعمال<small>${C.name}</small><div class="soc" id="soc"></div>`;
 [['wa','واتساب',v=>/^https?:/.test(v)?v:'https://wa.me/'+v.replace(/\D/g,'')],['fb','فيسبوك',v=>v],['ig','إنستجرام',v=>v],['tiktok','تيك توك',v=>v],['map','الموقع على الخريطة',v=>v]]
  .forEach(([k,l,f]) => { if(C[k]) { const a = document.createElement('a'); a.href = f(C[k]); a.target = '_blank'; a.rel = 'noopener'; a.textContent = l; $('#soc').appendChild(a); } });
-const APP_VER = '2.10.29';
-const APP_BUILD = 1;
+const APP_VER = '2.10.30';
+const APP_BUILD = 2;
 $('#title').onclick = () => { showTab('more'); const b = document.querySelector('.moresg button[data-p="1"]'); if(b) b.click(); const c = document.getElementById('citySel'); if(c){ c.scrollIntoView({block:'center'}); try{ c.focus(); }catch(e){} } };
 $('#foot').textContent = `رمضان كريم ${ar(HIJRI_YEAR)}هـ - ${C.name} · نسخة ${ar(APP_VER)} · بناء ${ar(APP_BUILD)}`;
 
@@ -2130,27 +2132,45 @@ $('#bInstall').onclick = async () => {
             : 'من قائمة المتصفح (النقاط الثلاث) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو الخيار مش ظاهر افتح الصفحة من رابط https في متصفح كروم.');
 };
 (function(){
-  const head = document.head, add = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; head.appendChild(l); };
-  // النسخة المكتفية بنفسها: أيقونات ومانيفست مولّدة داخل الصفحة (مفيش ملفات خارجية)
-  let icon512 = '', icon192 = '', fav32 = '';
-  try {
-    const mk = s => { const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
-      x.fillStyle = '#0b1d3a'; x.fillRect(0,0,s,s);
-      x.fillStyle = '#c9a24b'; x.beginPath(); x.arc(s/2,s/2,s*0.371,0,7); x.fill();
-      x.fillStyle = '#0b1d3a'; x.beginPath(); x.arc(s*0.664,s*0.461,s*0.293,0,7); x.fill();
-      return c.toDataURL('image/png'); };
-    icon512 = mk(512); icon192 = mk(192); fav32 = mk(32);
-  } catch(e){}
-  window.RK_ICON = icon192 || icon512;
-  try {
-    if(icon512){
-      const man = { name:'رمضان كريم - '+C.name, short_name:'رمضان كريم', start_url: location.href.split('#')[0], display:'standalone', dir:'rtl', lang:'ar', background_color:'#0b1d3a', theme_color:'#0b1d3a',
-        icons:[{src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'maskable'}] };
-      add('manifest', URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
-      add('apple-touch-icon', icon512);
-      if(fav32) add('icon', fav32);
-    }
-  } catch(e){}
+  const head = document.head;
+  const setLink = (rel, href) => { let l = head.querySelector('link[rel="'+rel+'"]'); if(!l){ l = document.createElement('link'); l.rel = rel; head.appendChild(l); } l.href = href; };
+  const manifestLink = icons => {
+    const man = { name:'رمضان كريم - '+C.name, short_name:'رمضان كريم', start_url: location.href.split('#')[0], display:'standalone', dir:'rtl', lang:'ar', background_color:'#0b1d3a', theme_color:'#0b1d3a', icons };
+    setLink('manifest', URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
+  };
+  const fallback = () => {
+    let icon512 = '', icon192 = '', fav32 = '';
+    try {
+      const mk = s => { const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+        x.fillStyle = '#0b1d3a'; x.fillRect(0,0,s,s);
+        x.fillStyle = '#c9a24b'; x.beginPath(); x.arc(s/2,s/2,s*0.371,0,7); x.fill();
+        x.fillStyle = '#0b1d3a'; x.beginPath(); x.arc(s*0.664,s*0.461,s*0.293,0,7); x.fill();
+        return c.toDataURL('image/png'); };
+      icon512 = mk(512); icon192 = mk(192); fav32 = mk(32);
+    } catch(e){}
+    window.RK_ICON = icon192 || icon512;
+    try {
+      if(icon512){
+        manifestLink([{src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'maskable'}]);
+        setLink('apple-touch-icon', icon512);
+        if(fav32) setLink('icon', fav32);
+      }
+    } catch(e){}
+  };
+  const iconFiles = ['app-icon-192.png','app-icon-512.png','app-maskable-192.png','app-maskable-512.png','app-icon-180.png','app-favicon-32.png'];
+  if(location.protocol === 'file:') fallback();
+  else Promise.all(iconFiles.map(src => new Promise((resolve,reject) => { const img = new Image(); img.onload = resolve; img.onerror = reject; img.src = src; }))).then(() => {
+    window.RK_ICON = 'app-icon-192.png';
+    const icons = [
+      {src:new URL('app-icon-192.png', location.href).href,sizes:'192x192',type:'image/png',purpose:'any'},
+      {src:new URL('app-icon-512.png', location.href).href,sizes:'512x512',type:'image/png',purpose:'any'},
+      {src:new URL('app-maskable-192.png', location.href).href,sizes:'192x192',type:'image/png',purpose:'maskable'},
+      {src:new URL('app-maskable-512.png', location.href).href,sizes:'512x512',type:'image/png',purpose:'maskable'}
+    ];
+    manifestLink(icons);
+    setLink('apple-touch-icon', 'app-icon-180.png');
+    setLink('icon', 'app-favicon-32.png');
+  }).catch(fallback);
   if('serviceWorker' in navigator && location.protocol !== 'file:'){ const had = !!navigator.serviceWorker.controller; let rl = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if(had && !rl){ rl = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js').then(r => { try { r.update(); } catch(e){} }).catch(() => {}); }
