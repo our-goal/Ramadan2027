@@ -1,9 +1,9 @@
 {
- "id": "/ramadan/",
+ "id": "./",
  "name": "رمضان كريم",
  "short_name": "رمضان كريم",
- "start_url": "/ramadan/index.html",
- "scope": "/ramadan/",
+ "start_url": "./index.html",
+ "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "dir": "rtl",
